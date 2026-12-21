@@ -72,7 +72,26 @@ const gameController = {
       console.error('Error updating game:', error);
       res.status(500).json({ message: 'Internal server error' });
     }
+  },
+
+  async deleteGame(req, res) {
+    try {
+      const gameId = req.params.id;
+      const userId = req.params.user_id; // Assuming you have user authentication and the user ID is available in req.user
+
+      const deletedGame = await gameRepository.delete(gameId, userId);
+
+      if (!deletedGame) {
+        return res.status(404).json({ message: 'Game not found or not authorized to delete' });
+      }
+
+      res.status(200).json({ message: 'Game deleted successfully' });
+    } catch (error) {
+      console.error('Error deleting game:', error);
+      res.status(500).json({ message: 'Internal server error' });
+    }
   }
+
 };
 
 export default gameController;

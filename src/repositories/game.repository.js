@@ -11,6 +11,10 @@ const gameRepository = {
 
   update(gameId, data) {
     return Game.findByIdAndUpdate(gameId, data, { new: true });
+  },
+
+  delete(gameId, userId){
+    return Game.findOneAndDelete({ _id: gameId, userId: userId });
   }
 };
 
