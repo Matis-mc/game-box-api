@@ -1,9 +1,8 @@
 import Game from '../models/game.model.js';
 
-// Seule couche qui parle à MongoDB.
 const gameRepository = {
   findByIdUser(userId) {
-    return Game.findOne({ userId: userId });
+    return Game.find({ userId: userId });
   },
 
   create(data) {

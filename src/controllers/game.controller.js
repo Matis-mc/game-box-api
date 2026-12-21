@@ -3,21 +3,25 @@ import gameRepository from '../repositories/game.repository.js';
 const gameController = {
   async createGame(req, res) {
     try {
-      const { titre, plateforme, langue, complet, condition, description, genre} = req.body;
+      // recupere liste de game depuis le body de la requete
+      const gamesData = Array.isArray(req.body) ? req.body : [req.body];
       const userId = req.params.user_id; // Assuming you have user authentication and the user ID is available in req.user
 
-      const newGame = await gameRepository.create({
-        titre,
-        plateforme,
-        langue,
-        complet,
-        condition,
-        description,
-        genre,
-        userId
-      });
+      const newGames = await Promise.all(gamesData.map(async (gameData) => {
+        const { titre, plateforme, langue, complet, condition, description, genre} = gameData;
+        return gameRepository.create({
+          titre,
+          plateforme,
+          langue,
+          complet,
+          condition,
+          description,
+          genre,
+          userId
+        });
+      }));
 
-      res.status(201).json(newGame);
+      res.status(201).json(newGames);
     } catch (error) {
       console.error('Error creating game:', error);
       res.status(500).json({ message: 'Internal server error' });
@@ -44,23 +48,26 @@ const gameController = {
   async updateGame(req, res) {
     try {
       const gameId = req.params.id;
-      const { title, plateforme, langue, complet, condition, description, genre } = req.body;
+      const gamesData = Array.isArray(req.body) ? req.body : [req.body];
 
-      const updatedGame = await gameRepository.update(gameId, {
-        title,
-        plateforme,
-        langue,
-        complet,
-        condition,
-        description,
-        genre
-      });
+      const updatedGames = await Promise.all(gamesData.map(async (gameData) => {
+        const { titre, plateforme, langue, complet, condition, description, genre } = gameData;
+        return gameRepository.update(gameId, {
+          titre,
+          plateforme,
+          langue,
+          complet,
+          condition,
+          description,
+          genre
+        });
+      }));
 
-      if (!updatedGame) {
+      if (!updatedGames.length) {
         return res.status(404).json({ message: 'Game not found' });
       }
 
-      res.status(200).json(updatedGame);
+      res.status(200).json(updatedGames);
     } catch (error) {
       console.error('Error updating game:', error);
       res.status(500).json({ message: 'Internal server error' });
