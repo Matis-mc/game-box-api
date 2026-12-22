@@ -9,7 +9,7 @@ const app = express();
 const allowedOrigins = [
   'http://localhost:5173',
   'http://localhost:3000',
-  'https://game-box-eta-lovat.vercel.app/'
+  'https://game-box-eta-lovat.vercel.app'
 ];
 
 const corsOptions = {
